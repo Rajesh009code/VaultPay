@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Bank Details | Vault Pay</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div id="canvas-container"></div>
+    
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-shield-halved"></i> Vault<span style="color: var(--neon-cyan);">Pay</span></div>
+        <div class="nav-actions">
+            <span style="color: var(--text-secondary);"><i class="fas fa-user-circle"></i> {{ user.username }}</span>
+            <a href="{{ url_for('logout') }}" class="btn-login" style="border-color: var(--danger); color: var(--danger);"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </nav>
+    
+    <div class="auth-container">
+        <div class="auth-card" style="max-width: 550px;">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <i class="fas fa-university" style="font-size: 3rem; color: var(--neon-cyan);"></i>
+                <h2>Add Bank Account</h2>
+                <p style="color: var(--text-muted);">Link your Indian bank account to start transacting</p>
+            </div>
+            
+            <form action="{{ url_for('add_bank') }}" method="POST">
+                <div class="form-group">
+                    <label><i class="fas fa-building"></i> Bank Name</label>
+                    <select name="bank_name" class="glass-input" required>
+                        <option value="">Select your bank</option>
+                        <option value="State Bank of India">State Bank of India</option>
+                        <option value="HDFC Bank">HDFC Bank</option>
+                        <option value="ICICI Bank">ICICI Bank</option>
+                        <option value="Axis Bank">Axis Bank</option>
+                        <option value="Kotak Mahindra Bank">Kotak Mahindra Bank</option>
+                        <option value="Punjab National Bank">Punjab National Bank</option>
+                        <option value="Bank of Baroda">Bank of Baroda</option>
+                        <option value="Canara Bank">Canara Bank</option>
+                        <option value="Union Bank of India">Union Bank of India</option>
+                        <option value="Yes Bank">Yes Bank</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-credit-card"></i> Account Number</label>
+                    <input type="text" name="bank_account" class="glass-input" placeholder="Enter your account number" required>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-code"></i> IFSC Code</label>
+                    <input type="text" name="bank_ifsc" class="glass-input" placeholder="e.g., SBIN0001234" required>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Account Holder Name</label>
+                    <input type="text" name="account_holder" class="glass-input" placeholder="As per bank records" required>
+                </div>
+                
+                <button type="submit" class="btn-submit"><i class="fas fa-link"></i> Link Bank Account</button>
+            </form>
+            
+            <p style="text-align: center; margin-top: 1.5rem; color: var(--text-muted); font-size: 0.8rem;">
+                <i class="fas fa-shield-alt"></i> Your bank details are encrypted and secure
+            </p>
+        </div>
+    </div>
+    
+    <div class="flash-messages">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

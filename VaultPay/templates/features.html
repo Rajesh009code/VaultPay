@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features | Vault Pay</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div id="canvas-container"></div>
+    
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo"><i class="fas fa-shield-halved"></i><span>Vault<span>Pay</span></span></div>
+            <div class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="{{ url_for('index') }}" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="{{ url_for('features') }}" class="nav-link active"><i class="fas fa-cube"></i> Features</a></li>
+                    <li><a href="{{ url_for('security') }}" class="nav-link"><i class="fas fa-shield-alt"></i> Security</a></li>
+                    <li><a href="{{ url_for('support') }}" class="nav-link"><i class="fas fa-headset"></i> Support</a></li>
+                </ul>
+            </div>
+            <div class="nav-actions">
+                <a href="{{ url_for('login') }}" class="btn-login"><i class="fas fa-sign-in-alt"></i> Login</a>
+                <a href="{{ url_for('register') }}" class="btn-register"><i class="fas fa-user-plus"></i> Register</a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-menu-header"><div class="logo"><i class="fas fa-shield-halved"></i><span>Vault<span>Pay</span></span></div><button class="close-menu" id="closeMenuBtn"><i class="fas fa-times"></i></button></div>
+            <ul class="mobile-links">
+                <li><a href="{{ url_for('index') }}"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="{{ url_for('features') }}"><i class="fas fa-cube"></i> Features</a></li>
+                <li><a href="{{ url_for('security') }}"><i class="fas fa-shield-alt"></i> Security</a></li>
+                <li><a href="{{ url_for('support') }}"><i class="fas fa-headset"></i> Support</a></li>
+                <li><a href="{{ url_for('login') }}"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+                <li><a href="{{ url_for('register') }}"><i class="fas fa-user-plus"></i> Register</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <section class="page-hero">
+        <div class="page-hero-content">
+            <h1 class="gradient-text">Powerful Features</h1>
+            <p>Everything you need for seamless blockchain payments</p>
+        </div>
+    </section>
+    
+    <!-- Features Grid - Using existing CSS classes -->
+    <div class="features-section">
+        <div class="section-header">
+            <span class="section-badge">Core Features</span>
+            <h2 class="section-title">Why Choose <span class="gradient-text">Vault Pay</span></h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card"><div class="feature-icon"><i class="fas fa-bolt"></i></div><h3>Lightning Fast</h3><p>0.1 second settlements using Layer 2 technology</p><div class="feature-stats"><i class="fas fa-chart-line"></i> 2.5M+ transactions</div></div>
+            <div class="feature-card"><div class="feature-icon"><i class="fas fa-rupee-sign"></i></div><h3>Zero Fees</h3><p>No hidden charges. Send money for free</p><div class="feature-stats"><i class="fas fa-wallet"></i> Save ₹5000/year</div></div>
+            <div class="feature-card"><div class="feature-icon"><i class="fas fa-shield-alt"></i></div><h3>Bank Grade Security</h3><p>Multi-layer encryption with blockchain verification</p><div class="feature-stats"><i class="fas fa-lock"></i> 100% secure</div></div>
+            <div class="feature-card"><div class="feature-icon"><i class="fas fa-mobile-alt"></i></div><h3>UPI Integration</h3><p>Seamless UPI payments with your existing UPI ID</p><div class="feature-stats"><i class="fas fa-building-columns"></i> 50+ bank partners</div></div>
+            <div class="feature-card"><div class="feature-icon"><i class="fab fa-bitcoin"></i></div><h3>Crypto Support</h3><p>Send and receive Bitcoin, Ethereum, and VLT tokens</p><div class="feature-stats"><i class="fas fa-cube"></i> Multi-chain support</div></div>
+            <div class="feature-card"><div class="feature-icon"><i class="fas fa-qrcode"></i></div><h3>QR Code Payments</h3><p>Scan and pay with QR codes</p><div class="feature-stats"><i class="fas fa-camera"></i> Instant payments</div></div>
+            <div class="feature-card"><div class="feature-icon"><i class="fas fa-hand-holding-heart"></i></div><h3>5% Cashback</h3><p>Earn up to 5% cashback on every transaction</p><div class="feature-stats"><i class="fas fa-gift"></i> ₹50L+ rewards</div></div>
+            <div class="feature-card"><div class="feature-icon"><i class="fas fa-users"></i></div><h3>Refer & Earn</h3><p>Invite friends and earn ₹500 for each referral</p><div class="feature-stats"><i class="fas fa-user-plus"></i> Unlimited referrals</div></div>
+            <div class="feature-card"><div class="feature-icon"><i class="fas fa-chart-line"></i></div><h3>Real-time Analytics</h3><p>Track your spending and portfolio performance</p><div class="feature-stats"><i class="fas fa-chart-pie"></i> Live tracking</div></div>
+            
+        </div>
+    </div>
+    
+    <div class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to Experience These Features?</h2>
+            <div class="cta-buttons">
+                <a href="{{ url_for('register') }}" class="btn-primary btn-large"><i class="fas fa-rocket"></i> Get Started Free</a>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo"><i class="fas fa-shield-halved"></i><span>Vault<span>Pay</span></span></div>
+                <p>India's most advanced blockchain payment network</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column"><h4>Platform</h4><a href="{{ url_for('features') }}">Features</a><a href="{{ url_for('security') }}">Security</a><a href="{{ url_for('support') }}">Support</a></div>
+                <div class="footer-column"><h4>Resources</h4><a href="#">Documentation</a><a href="#">API Reference</a></div>
+                <div class="footer-column"><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+            </div>
+        </div>
+        <div class="footer-bottom"><p>© 2026 Vault Pay — India's First Blockchain Payment Platform</p></div>
+    </footer>
+    
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var mobileBtn = document.getElementById('mobileMenuBtn');
+            var closeBtn = document.getElementById('closeMenuBtn');
+            var mobileMenu = document.getElementById('mobileMenu');
+            if(mobileBtn) { mobileBtn.addEventListener('click', function() { mobileMenu.classList.add('active'); }); }
+            if(closeBtn) { closeBtn.addEventListener('click', function() { mobileMenu.classList.remove('active'); }); }
+        });
+    </script>
+</body>
+</html>

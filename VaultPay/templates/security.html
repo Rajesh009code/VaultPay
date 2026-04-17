@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security | Vault Pay - Bank Grade Blockchain Security</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+<body>
+    <div id="canvas-container"></div>
+    
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo"><i class="fas fa-shield-halved"></i><span>Vault<span>Pay</span></span></div>
+            <div class="nav-menu"><ul class="nav-links"><li><a href="{{ url_for('index') }}" class="nav-link"><i class="fas fa-home"></i> Home</a></li><li><a href="{{ url_for('features') }}" class="nav-link"><i class="fas fa-cube"></i> Features</a></li><li><a href="{{ url_for('security') }}" class="nav-link active"><i class="fas fa-shield-alt"></i> Security</a></li><li><a href="{{ url_for('support') }}" class="nav-link"><i class="fas fa-headset"></i> Support</a></li></ul></div>
+            <div class="nav-actions"><a href="{{ url_for('login') }}" class="btn-login"><i class="fas fa-sign-in-alt"></i> Login</a><a href="{{ url_for('register') }}" class="btn-register"><i class="fas fa-user-plus"></i> Register</a><button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button></div>
+        </div>
+        <div class="mobile-menu" id="mobileMenu"><div class="mobile-menu-header"><div class="logo"><i class="fas fa-shield-halved"></i><span>Vault<span>Pay</span></span></div><button class="close-menu" id="closeMenuBtn"><i class="fas fa-times"></i></button></div><ul class="mobile-links"><li><a href="{{ url_for('index') }}"><i class="fas fa-home"></i> Home</a></li><li><a href="{{ url_for('features') }}"><i class="fas fa-cube"></i> Features</a></li><li><a href="{{ url_for('security') }}"><i class="fas fa-shield-alt"></i> Security</a></li><li><a href="{{ url_for('support') }}"><i class="fas fa-headset"></i> Support</a></li><li><a href="{{ url_for('login') }}"><i class="fas fa-sign-in-alt"></i> Login</a></li><li><a href="{{ url_for('register') }}"><i class="fas fa-user-plus"></i> Register</a></li></ul></div>
+    </nav>
+    
+    <section class="page-hero"><div class="page-hero-content"><i class="fas fa-shield-alt" style="font-size: 4rem; color: var(--neon-cyan); margin-bottom: 1rem;"></i><h1 class="gradient-text">Bank-Grade Security</h1><p>Your security is our top priority</p></div></section>
+    
+    <!-- Category 1: Data Protection -->
+    <div class="features-section">
+        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem;">
+            <div style="width: 60px; height: 60px; background: linear-gradient(135deg, rgba(0,240,255,0.15), rgba(184,77,255,0.15)); border-radius: 20px; display: flex; align-items: center; justify-content: center;"><i class="fas fa-lock" style="font-size: 1.8rem; color: var(--neon-cyan);"></i></div>
+            <div><h2 style="font-size: 1.8rem;">Data Protection</h2><p style="color: var(--text-muted);">Military-grade encryption for your data</p></div>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card"><div class="feature-icon"><i class="fas fa-lock"></i></div><h3>256-Bit Encryption</h3><p>Military-grade AES-256 encryption for all your data</p><div class="feature-stats"><i class="fas fa-shield-alt"></i> Bank-level encryption</div></div>
+            <div class="feature-card"><div class="feature-icon"><i class="fas fa-database"></i></div><h3>Cold Storage</h3><p>95% of user funds stored in offline cold wallets</p><div class="feature-stats"><i class="fas fa-key"></i> Multi-signature wallets</div></div>
+            <div class="feature-card"><div class="feature-icon"><i class="fas fa-user-secret"></i></div><h3>Privacy Protection</h3><p>Your personal data is never shared with third parties</p><div class="feature-stats"><i class="fas fa-user-secret"></i> GDPR compliant</div></div>
+            <div class="feature-card"><div class="feature-icon"><i class="fas fa-key"></i></div><h3>Hardware Security</h3><p>Enterprise-grade HSM for key management</p><div class="feature-stats"><i class="fas fa-microchip"></i> FIPS 140-2 certified</div></div>
+            <div class="feature-card"><div class="feature-icon"><i class="fas fa-database"></i></div><h3>Secure Backups</h3><p>Automated encrypted backups of all data</p><div class="feature-stats"><i class="fas fa-cloud-upload-alt"></i> Daily backups</div></div>
+            <div class="feature-card"><div class="feature-icon"><i class="fas fa-envelope"></i></div><h3>Secure Communications</h3><p>End-to-end encrypted messages and notifications</p><div class="feature-stats"><i class="fas fa-lock"></i> PGP encryption</div></div>
+        </div>
+    </div>
+    
+    <!-- Category 2: Account Security -->
+    <div class="features-section" style="background: rgba(0, 240, 255, 0.02);">
+        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem;">
+            <div style="width: 60px; height: 60px; background: linear-gradient(135deg, rgba(0,240,255,0.15), rgba(184,77,255,0.15)); border-radius: 20px; display: flex; align-items: center; justify-content: center;"><i class="fas fa-user-shield" style="font-size: 1.8rem; color: var(--neon-cyan);"></i></div>
+            <div><h2 style="font-size: 1.8rem;">Account Security</h2><p style="color: var(--text-muted);">Protect your account from unauthorized access</p></div>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card"><div class="feature-icon"><i class="fas fa-fingerprint"></i></div><h3>2FA Authentication</h3><p>Two-factor authentication for extra security</p><div class="feature-stats"><i class="fas fa-mobile-alt"></i> Optional 2FA</div></div>
+            <div class="feature-card"><div class="feature-icon"><i class="fas fa-fingerprint"></i></div><h3>Biometric Login</h3><p>Face ID and fingerprint support for mobile</p><div class="feature-stats"><i class="fas fa-mobile-alt"></i> Fast & secure</div></div>
+            <div class="feature-card"><div class="feature-icon"><i class="fas fa-clock"></i></div><h3>Session Management</h3><p>Automatic session timeout after inactivity</p><div class="feature-stats"><i class="fas fa-hourglass-half"></i> Auto logout</div></div>
+            <div class="feature-card"><div class="feature-icon"><i class="fas fa-bell"></i></div><h3>Login Alerts</h3><p>Instant notifications for new device logins</p><div class="feature-stats"><i class="fas fa-bell"></i> Real-time alerts</div></div>
+            <div class="feature-card"><div class="feature-icon"><i class="fas fa-ban"></i></div><h3>Anti-Phishing</h3><p>Advanced anti-phishing protection system</p><div class="feature-stats"><i class="fas fa-shield"></i> Email verification</div></div>
+            <div class="feature-card"><div class="feature-icon"><i class="fas fa-id-card"></i></div><h3>KYC Compliance</h3><p>Strict KYC verification to prevent fraud</p><div class="feature-stats"><i class="fas fa-id-card"></i> RBI compliant</div></div>
+        </div>
+    </div>
+    
+    <!-- Category 3: Transaction Security -->
+    <div class="features-section">
+        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem;">
+            <div style="width: 60px; height: 60px; background: linear-gradient(135deg, rgba(0,240,255,0.15), rgba(184,77,255,0.15)); border-radius: 20px; display: flex; align-items: center; justify-content: center;"><i class="fas fa-exchange-alt" style="font-size: 1.8rem; color: var(--neon-cyan);"></i></div>
+            <div><h2 style="font-size: 1.8rem;">Transaction Security</h2><p style="color: var(--text-muted);">Every transaction is protected and verified</p></div>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card"><div class="feature-icon"><i class="fas fa-chart-line"></i></div><h3>Real-time Monitoring</h3><p>24/7 monitoring for suspicious activities</p><div class="feature-stats"><i class="fas fa-robot"></i> AI-powered</div></div>
+            <div class="feature-card"><div class="feature-icon"><i class="fas fa-code-branch"></i></div><h3>Blockchain Verification</h3><p>Every transaction recorded on blockchain</p><div class="feature-stats"><i class="fas fa-cube"></i> Immutable records</div></div>
+            <div class="feature-card"><div class="feature-icon"><i class="fas fa-chart-bar"></i></div><h3>Risk Assessment</h3><p>Real-time risk scoring for each transaction</p><div class="feature-stats"><i class="fas fa-chart-line"></i> AI risk analysis</div></div>
+            <div class="feature-card"><div class="feature-icon"><i class="fas fa-robot"></i></div><h3>AI Fraud Detection</h3><p>Advanced AI detects and blocks fraud</p><div class="feature-stats"><i class="fas fa-brain"></i> 24/7 protection</div></div>
+            <div class="feature-card"><div class="feature-icon"><i class="fas fa-shield-virus"></i></div><h3>DDoS Protection</h3><p>Advanced DDoS mitigation systems</p><div class="feature-stats"><i class="fas fa-cloud"></i> 99.99% uptime</div></div>
+            <div class="feature-card"><div class="feature-icon"><i class="fas fa-check-circle"></i></div><h3>Transaction Limits</h3><p>Customizable daily transaction limits</p><div class="feature-stats"><i class="fas fa-sliders-h"></i> User controlled</div></div>
+        </div>
+    </div>
+    <!-- Certifications -->
+    <div class="certifications-section"><div class="section-header"><span class="section-badge">Certifications</span><h2 class="section-title">Security <span class="gradient-text">Certifications</span></h2><p class="section-subtitle">Recognized by leading security authorities worldwide</p></div><div class="certifications-grid"><div class="cert-card"><i class="fas fa-certificate"></i><h3>ISO 27001</h3><p>Information Security Management</p></div><div class="cert-card"><i class="fas fa-shield-virus"></i><h3>PCI DSS Level 1</h3><p>Payment Card Industry Security</p></div><div class="cert-card"><i class="fas fa-university"></i><h3>RBI Compliant</h3><p>Regulated by Reserve Bank of India</p></div><div class="cert-card"><i class="fas fa-globe"></i><h3>GDPR Ready</h3><p>Data Protection Standards</p></div><div class="cert-card"><i class="fas fa-chart-line"></i><h3>SOC 2 Type II</h3><p>Security Operations Certified</p></div><div class="cert-card"><i class="fas fa-code"></i><h3>ISO 27701</h3><p>Privacy Information Management</p></div></div></div>
+    
+    <!-- Security Tips -->
+    <div class="security-tips"><div class="section-header"><span class="section-badge">Best Practices</span><h2 class="section-title">Security <span class="gradient-text">Tips</span></h2><p class="section-subtitle">Keep your account secure with these best practices</p></div><div class="tips-grid"><div class="tip-card"><div class="tip-icon"><i class="fas fa-key"></i></div><h3>Strong Password</h3><p>Use 12+ characters with numbers and symbols</p></div><div class="tip-card"><div class="tip-icon"><i class="fas fa-mobile-alt"></i></div><h3>Enable 2FA</h3><p>Always enable two-factor authentication</p></div><div class="tip-card"><div class="tip-icon"><i class="fas fa-envelope"></i></div><h3>Verify Emails</h3><p>Never click suspicious links in emails</p></div><div class="tip-card"><div class="tip-icon"><i class="fas fa-wifi"></i></div><h3>Secure Network</h3><p>Avoid public WiFi for transactions</p></div><div class="tip-card"><div class="tip-icon"><i class="fas fa-download"></i></div><h3>Official App Only</h3><p>Download from official stores only</p></div><div class="tip-card"><div class="tip-icon"><i class="fas fa-bell"></i></div><h3>Enable Alerts</h3><p>Turn on transaction notifications</p></div></div></div>
+    
+    <!-- Insurance Section -->
+    <div class="insurance-section"><div class="insurance-content"><div class="insurance-icon"><i class="fas fa-shield-heart"></i></div><div class="insurance-text"><h3>Funds Protection & Insurance</h3><p>Your funds are protected by our comprehensive insurance policy. In the unlikely event of a security breach, your assets are covered up to ₹50 Lakhs.</p><div class="insurance-badges"><span><i class="fas fa-check-circle"></i> FDIC Insured</span><span><i class="fas fa-check-circle"></i> Lloyd's Coverage</span><span><i class="fas fa-check-circle"></i> SIPC Member</span></div></div></div></div>
+    
+    <!-- Trust Signals -->
+    <div class="trust-signals"><div class="trust-stats"><div class="trust-stat"><div class="trust-number">₹500Cr+</div><div class="trust-label">Transactions Protected</div></div><div class="trust-stat"><div class="trust-number">0</div><div class="trust-label">Security Breaches</div></div><div class="trust-stat"><div class="trust-number">24/7</div><div class="trust-label">Monitoring</div></div><div class="trust-stat"><div class="trust-number">100%</div><div class="trust-label">Uptime</div></div></div></div>
+    
+    <div class="cta-section"><div class="cta-content"><h2>Start Transacting with Confidence</h2><div class="cta-buttons"><a href="{{ url_for('register') }}" class="btn-primary btn-large"><i class="fas fa-rocket"></i> Create Secure Account</a><a href="{{ url_for('support') }}" class="btn-outline btn-large"><i class="fas fa-headset"></i> Security Questions?</a></div></div></div>
+    
+    <footer class="footer"><div class="footer-content"><div class="footer-brand"><div class="logo"><i class="fas fa-shield-halved"></i><span>Vault<span>Pay</span></span></div><p>India's most advanced blockchain payment network</p><div class="social-links"><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-telegram"></i></a><a href="#"><i class="fab fa-github"></i></a><a href="#"><i class="fab fa-linkedin"></i></a></div></div><div class="footer-links"><div class="footer-column"><h4>Platform</h4><a href="{{ url_for('features') }}">Features</a><a href="{{ url_for('security') }}">Security</a><a href="{{ url_for('support') }}">Support</a></div><div class="footer-column"><h4>Resources</h4><a href="#">Documentation</a><a href="#">API Reference</a><a href="#">Blockchain Explorer</a></div><div class="footer-column"><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Compliance</a></div></div></div><div class="footer-bottom"><p>© 2026 Vault Pay — India's First Blockchain Payment Platform</p><p class="blockchain-status"><i class="fas fa-circle" style="color: var(--success); font-size: 0.6rem;"></i> Blockchain Active</p></div></footer>
+    
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const m = document.getElementById('mobileMenuBtn');
+            const c = document.getElementById('closeMenuBtn');
+            const mm = document.getElementById('mobileMenu');
+            if(m) { m.addEventListener('click', () => mm.classList.add('active')); }
+            if(c) { c.addEventListener('click', () => mm.classList.remove('active')); }
+            document.addEventListener('click', (e) => {
+                if(mm && mm.classList.contains('active') && !mm.contains(e.target) && !m.contains(e.target)) {
+                    mm.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

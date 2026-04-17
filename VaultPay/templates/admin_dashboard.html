@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Vault Pay</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div id="canvas-container"></div>
+    
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-user-shield"></i> Vault<span style="color: var(--neon-cyan);">Admin</span></div>
+        <div class="nav-actions">
+            <span style="color: var(--text-secondary);"><i class="fas fa-crown"></i> {{ session.admin_username }}</span>
+            <a href="{{ url_for('logout') }}" class="btn-login" style="border-color: var(--danger); color: var(--danger);"><i class="fas fa-sign-out-alt"></i> Exit</a>
+        </div>
+    </nav>
+    
+    <div class="dashboard-container">
+        <h2><i class="fas fa-chart-line"></i> Platform Overview</h2>
+        
+        <div class="stats-grid" style="margin-top: 2rem;">
+            <div class="stat-card">
+                <h3><i class="fas fa-users"></i> Total Users</h3>
+                <div class="balance">{{ users|length }}</div>
+            </div>
+            <div class="stat-card">
+                <h3><i class="fas fa-exchange-alt"></i> Total Transactions</h3>
+                <div class="balance">{{ transactions|length }}</div>
+            </div>
+            <div class="stat-card">
+                <h3><i class="fas fa-chart-line"></i> Total Volume</h3>
+                <div class="balance">₹{{ "{:,.2f}".format(total_volume) }}</div>
+            </div>
+        </div>
+        
+        <h3 style="margin: 2rem 0 1rem;"><i class="fas fa-users"></i> Registered Users</h3>
+        <div style="overflow-x: auto;">
+            <table class="admin-table">
+                <thead>
+                    <tr><th>ID</th><th>Username</th><th>Email</th><th>UPI ID</th><th>Bank Balance</th><th>BC Balance</th><th>KYC</th><th>Joined</th></tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>#{{ user.id }}</td>
+                        <td>{{ user.username }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.upi_id }}</td>
+                        <td style="color: var(--success);">₹{{ "{:,.2f}".format(user.bank_balance) }}</td>
+                        <td style="color: var(--neon-cyan);">{{ user.blockchain_balance }} VLT</td>
+                        <td>{% if user.is_verified %}✅ Verified{% else %}⏳ Pending{% endif %}</td>
+                        <td>{{ user.created_at.strftime('%Y-%m-%d') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <h3 style="margin: 2rem 0 1rem;"><i class="fas fa-history"></i> All Transactions</h3>
+        <div style="overflow-x: auto;">
+            <table class="admin-table">
+                <thead>
+                    <tr><th>TX ID</th><th>User ID</th><th>Type</th><th>Amount</th><th>Recipient</th><th>Hash</th><th>Date</th></tr>
+                </thead>
+                <tbody>
+                    {% for tx in transactions %}
+                    <tr>
+                        <td>#{{ tx.id }}</td>
+                        <td>User #{{ tx.user_id }}</td>
+                        <td>{{ tx.type }}</td>
+                        <td>₹{{ "{:,.2f}".format(tx.amount) }}</td>
+                        <td>{{ tx.recipient[:30] if tx.recipient else '-' }}</td>
+                        <td style="font-family: monospace; font-size: 0.7rem;">{{ tx.tx_hash[:16] if tx.tx_hash else '-' }}...</td>
+                        <td>{{ tx.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <div class="flash-messages">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
